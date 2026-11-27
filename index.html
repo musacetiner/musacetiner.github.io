@@ -57,7 +57,15 @@ li{margin:3px 0}
 .spec{width:100%;border-collapse:collapse;font-size:15px;margin-top:4px}
 .spec td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .spec td:last-child{text-align:right;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:20px}
+.galw{position:relative;margin-top:12px}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:10px;scrollbar-width:thin}
+.gal>figure{flex:0 0 clamp(220px,31%,340px);scroll-snap-align:start}
+.galh{font-size:16px;margin:22px 0 0}
+.gnav{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+.gnav button{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.gnav button:hover{border-color:var(--acc);color:var(--acc)}
+.gnav button:disabled{opacity:.35;cursor:default}
+.gnav span{margin-right:auto;align-self:center;font-size:13px;color:var(--mute)}
 figure{margin:0}
 figure button{all:unset;cursor:zoom-in;display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#fff;aspect-ratio:4/3}
 figure button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -74,7 +82,8 @@ dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1200px)}
 dialog::backdrop{background:#000c}
 dialog img{max-height:84vh;width:auto;margin:0 auto;border-radius:6px;background:#fff}
 dialog p{color:#fff;text-align:center;font-size:14px;margin:10px}
-dialog button{position:fixed;top:12px;right:14px;width:44px;height:44px;border-radius:22px;border:0;font-size:22px;cursor:pointer}
+dialog button{position:fixed;width:48px;height:48px;border-radius:24px;border:0;font-size:24px;cursor:pointer;background:#fff;color:#111}
+#cls{top:12px;right:14px}#prv{left:12px;top:50%}#nxt{right:12px;top:50%}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero .scope{order:2}.hero .facts{order:3}}
 @media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}nav b{width:100%}}
 @media(prefers-reduced-motion:no-preference){.trace{stroke-dasharray:2000;stroke-dashoffset:2000;animation:draw 1.6s ease-out .2s forwards}@keyframes draw{to{stroke-dashoffset:0}}}
@@ -139,10 +148,24 @@ dialog button{position:fixed;top:12px;right:14px;width:44px;height:44px;border-r
     </ul>
    </div>
   </div>
+  <h4 class="galh">Simülasyon ve kontrol modeli (PLECS)</h4>
   <div class="gal">
-   <figure><button data-cap="100 kHz anahtarlamada bobin akımı (CH2, 500 mA/div) ve çıkış gerilimi (CH1); okunan frekans 99,74 kHz."><img src="img/buck1.jpg" alt="Osiloskopta üçgen bobin akımı ve düz çıkış gerilimi"></button><figcaption>100 kHz anahtarlamada bobin akımı ve çıkış gerilimi</figcaption></figure>
-   <figure><button data-cap="Akım probuyla ölçülen bobin akımı dalga şekli."><img src="img/buck2.jpg" alt="Akım probuyla ölçülen bobin akımı"></button><figcaption>Akım probuyla ölçülen bobin akımı</figcaption></figure>
-   <figure><button data-cap="Yaklaşık yarım yükte bobin akımı dalga şekli."><img src="img/buck3.jpg" alt="Yarım yükte bobin akımı"></button><figcaption>Yaklaşık yarım yükte bobin akımı</figcaption></figure>
+   <figure><button data-cap="Senkron buck devre şeması: iki IRF540N, UCC27201 sürücü, LC çıkış filtresi ve geri besleme bölücüsü."><img src="img/buck_sch.jpg" alt="Senkron buck devre şeması" loading="lazy"></button><figcaption>Devre şeması</figcaption></figure>
+   <figure><button data-cap="Senkron buck dönüştürücünün kapalı çevrim PLECS modeli."><img src="img/buck_model.jpg" alt="Kapalı çevrim PLECS modeli" loading="lazy"></button><figcaption>Kapalı çevrim PLECS modeli</figcaption></figure>
+   <figure><button data-cap="Kapalı çevrim PLECS modelinde benzetimi yapılan bobin akımı dalga şekli."><img src="img/buck_sim_il.jpg" alt="Benzetimde bobin akımı" loading="lazy"></button><figcaption>Benzetim: bobin akımı</figcaption></figure>
+   <figure><button data-cap="STM32 dijital kontrol modeli: ADC girişi, referans, ayrık PI denetleyici ve PWM çıkışı."><img src="img/buck_stm32.jpg" alt="STM32 kontrol modeli" loading="lazy"></button><figcaption>STM32 kontrol modeli: ADC → PI → PWM</figcaption></figure>
+   <figure><button data-cap="Ayrık PI denetleyici kazançları: Kp = 0,01, Ki = 40."><img src="img/buck_pi.jpg" alt="PI kazanç ayarları" loading="lazy"></button><figcaption>PI kazançları (Kp 0,01, Ki 40)</figcaption></figure>
+   <figure><button data-cap="Doyma sınırları 0,01 ve 0,95; anti-windup yöntemi koşullu integral."><img src="img/buck_aw.jpg" alt="Anti-windup ayarları" loading="lazy"></button><figcaption>Duty sınırı ve anti-windup</figcaption></figure>
+   <figure><button data-cap="ADC girişinin 4,9 ölçek faktörüyle gerçek çıkış gerilimine çevrilmesi."><img src="img/buck_adc.jpg" alt="ADC ölçek ayarı" loading="lazy"></button><figcaption>ADC ölçekleme (×4,9)</figcaption></figure>
+   <figure><button data-cap="TIM1 üzerinde 100 kHz PWM taşıyıcı frekansı."><img src="img/buck_pwm.jpg" alt="PWM frekans ayarı" loading="lazy"></button><figcaption>TIM1 ile 100 kHz PWM</figcaption></figure>
+   <figure><button data-cap="Üst ve alt MOSFET için tamamlayıcı PWM çıkış pinleri."><img src="img/buck_pwm_pins.jpg" alt="Tamamlayıcı PWM pin ayarı" loading="lazy"></button><figcaption>Tamamlayıcı PWM çıkışları</figcaption></figure>
+  </div>
+  <h4 class="galh">Deney ölçümleri</h4>
+  <div class="gal">
+   <figure><button data-cap="Yaklaşık 100 kHz anahtarlamada anahtarlama dalga şekli ve bobin akımı; okunan frekans 99,74 kHz."><img src="img/buck1.jpg" alt="Anahtarlama ve bobin akımı" loading="lazy"></button><figcaption>100 kHz anahtarlama ve bobin akımı</figcaption></figure>
+   <figure><button data-cap="Akım probuyla ölçülen bobin akımı dalga şekli; anahtarlama anlarında sıçramalar ve ringing görülüyor."><img src="img/buck2.jpg" alt="Akım probuyla bobin akımı" loading="lazy"></button><figcaption>Akım probuyla bobin akımı</figcaption></figure>
+   <figure><button data-cap="Yaklaşık yarım yükte bobin akımı dalga şekli."><img src="img/buck3.jpg" alt="Yarım yükte bobin akımı" loading="lazy"></button><figcaption>Yarım yükte bobin akımı</figcaption></figure>
+   <figure><button data-cap="Yüksüz ya da çok hafif yükte gözlenen dalga şekli; ek gözlem olarak kullanıldı."><img src="img/buck_light.jpg" alt="Hafif yükte dalga şekli" loading="lazy"></button><figcaption>Hafif yükte gözlem</figcaption></figure>
   </div>
  </div>
 </div></section>
@@ -166,7 +189,7 @@ dialog button{position:fixed;top:12px;right:14px;width:44px;height:44px;border-r
     </ul>
    </div>
    <div>
-    <figure><button data-cap="Sistem blok şeması: ESP32, MAX2870 RF sinyal üreteci, mikrodalga rezonatör sensör, AD8317 log dedektör, TFT ekran ve BLE."><img src="img/g_block.jpg" alt="GlukoSense blok şeması"></button><figcaption>Sinyal zinciri: MAX2870 → sensör → AD8317 → ESP32</figcaption></figure>
+    <figure class="solo"><button data-cap="Sistem blok şeması: ESP32, MAX2870 RF sinyal üreteci, mikrodalga rezonatör sensör, AD8317 log dedektör, TFT ekran ve BLE."><img src="img/g_block.jpg" alt="GlukoSense blok şeması"></button><figcaption>Sinyal zinciri: MAX2870 → sensör → AD8317 → ESP32</figcaption></figure>
     <p style="font-size:15px;color:var(--mute);margin:12px 0 0">Prototip yöntemin uygulanabilirliğini gösteriyor; klinik doğruluk için kalibrasyon ve daha fazla test gerekiyor.</p>
    </div>
   </div>
@@ -266,7 +289,7 @@ dialog button{position:fixed;top:12px;right:14px;width:44px;height:44px;border-r
 
 <footer class="band"><div class="wrap">Musa Çetiner · Ankara · musacetiner262@gmail.com · İngilizce B2 (YÖKDİL 87,5)</div></footer>
 
-<dialog id="dlg"><button id="cls" aria-label="Kapat">×</button><img id="dimg" alt=""><p id="dcap"></p></dialog>
+<dialog id="dlg"><button id="cls" aria-label="Kapat">×</button><button id="prv" aria-label="Önceki">‹</button><button id="nxt" aria-label="Sonraki">›</button><img id="dimg" alt=""><p id="dcap"></p></dialog>
 
 <script>
 {
@@ -291,9 +314,29 @@ dialog button{position:fixed;top:12px;right:14px;width:44px;height:44px;border-r
  };
  const ro=new ResizeObserver(draw); ro.observe(s);
  const dlg=document.getElementById('dlg'),dimg=document.getElementById('dimg'),dcap=document.getElementById('dcap');
- document.querySelectorAll('figure button').forEach(b=>b.addEventListener('click',()=>{const im=b.querySelector('img');dimg.src=im.src;dimg.alt=im.alt;dcap.textContent=b.dataset.cap||'';try{dlg.showModal()}catch(e){}}));
+ let cur=[],ci=0;
+ const show=()=>{const b=cur[ci],im=b.querySelector('img');dimg.src=im.src;dimg.alt=im.alt;dcap.textContent=(b.dataset.cap||'')+'  ('+(ci+1)+'/'+cur.length+')';};
+ document.querySelectorAll('.gal').forEach(g=>{
+  const w=document.createElement('div');w.className='galw';g.parentNode.insertBefore(w,g);w.appendChild(g);
+  const n=g.children.length;
+  const nav=document.createElement('div');nav.className='gnav';
+  nav.innerHTML='<span>'+n+' görsel, kaydırın</span><button aria-label="Geri">‹</button><button aria-label="İleri">›</button>';
+  w.appendChild(nav);
+  const [p,q]=nav.querySelectorAll('button');
+  const step=()=>(g.children[0]?.getBoundingClientRect().width||300)+12;
+  p.addEventListener('click',()=>g.scrollBy({left:-step()}));
+  q.addEventListener('click',()=>g.scrollBy({left:step()}));
+  const upd=()=>{p.disabled=g.scrollLeft<4;q.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4;nav.style.display=g.scrollWidth>g.clientWidth+4?'flex':'none'};
+  g.addEventListener('scroll',upd,{passive:true});const ro2=new ResizeObserver(upd);ro2.observe(g);
+  const bs=[...g.querySelectorAll('figure button')];
+  bs.forEach((b,k)=>b.addEventListener('click',()=>{cur=bs;ci=k;show();try{dlg.showModal()}catch(e){}}));
+ });
  document.getElementById('cls').addEventListener('click',()=>dlg.close());
+ document.getElementById('prv').addEventListener('click',()=>{ci=(ci-1+cur.length)%cur.length;show()});
+ document.getElementById('nxt').addEventListener('click',()=>{ci=(ci+1)%cur.length;show()});
+ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){ci=(ci-1+cur.length)%cur.length;show()}if(e.key==='ArrowRight'){ci=(ci+1)%cur.length;show()}});
  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+ document.querySelectorAll('figure.solo button').forEach(b=>b.addEventListener('click',()=>{cur=[b];ci=0;show();try{dlg.showModal()}catch(e){}}));
 }
 </script>
 </body>
