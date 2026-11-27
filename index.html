@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musa Çetiner Portfolyo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineer's project portfolio, read by hiring engineers
+   IDEA a lab bench: the oscilloscope screen and the datasheet page
+   PICTURE his own buck waveform drawn as a live scope screen: iL triangle + Vo line, 99.74 kHz readout
+   COLOUR aluminium ground, black ink, signal orange accent; scope screen deep navy with cyan/yellow traces
+   TYPE Geist 600 display + Geist text, Geist Mono only inside the scope picture
+   LAYOUT title and facts left, scope screen right on laptop; stacked title, scope, facts on phone */
+:root{color-scheme:light dark;--bg:light-dark(#eceef0,#141517);--card:light-dark(#ffffff,#1d1f22);--ink:light-dark(#111214,#eceef0);--mute:light-dark(#555a61,#a7adb4);--line:light-dark(#d4d7db,#33363b);--acc:#ff4f00;--scr:#0d1b2a;--cy:#38d3e0;--ye:#f2c230}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;padding:10px max(5vw,16px)}
+nav b{margin-right:auto;font-weight:600}
+nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:6px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:700;text-wrap:balance}
+.role{font-size:19px;color:var(--mute);margin:0 0 20px}
+.lead{max-width:60ch;margin:0 0 22px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin:0 0 20px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.facts strong{display:block;font-size:20px;line-height:1.2}
+.facts span{font-size:14px;color:var(--mute)}
+.contact{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;color:var(--mute)}
+.contact a{color:var(--ink)}
+.scope{background:#c9ccd0;border-radius:18px;padding:14px;box-shadow:0 1px 0 #fff inset,0 10px 24px -14px #0006}
+.screen{background:var(--scr);border-radius:8px;aspect-ratio:16/10;position:relative;overflow:hidden}
+.screen svg{position:absolute;inset:0;width:100%;height:100%}
+.screen text{font-family:"Geist Mono",monospace}
+.scope p{margin:8px 4px 0;font-size:13px;color:#2b2f34}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+h3{font-size:22px;line-height:1.2;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 18px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px);margin-bottom:22px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px}
+.tags span{font-size:13px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.tags .hot{border-color:var(--acc);color:var(--acc)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px)}
+.cols h4{font-size:16px;margin:16px 0 6px}
+.cols h4:first-child{margin-top:0}
+ul{padding-left:1.2em;margin:0}
+li{margin:3px 0}
+.spec{width:100%;border-collapse:collapse;font-size:15px;margin-top:4px}
+.spec td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.spec td:last-child{text-align:right;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:20px}
+figure{margin:0}
+figure button{all:unset;cursor:zoom-in;display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#fff;aspect-ratio:4/3}
+figure button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+figure img{width:100%;height:100%;object-fit:contain}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.4}
+.note{border-left:3px solid var(--acc);padding:8px 14px;margin-top:18px;font-size:15px;background:color-mix(in srgb,var(--acc) 6%,transparent);border-radius:0 8px 8px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.grid2 .proj{margin:0}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.exp div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.exp small{color:var(--mute);display:block;margin-bottom:4px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1200px)}
+dialog::backdrop{background:#000c}
+dialog img{max-height:84vh;width:auto;margin:0 auto;border-radius:6px;background:#fff}
+dialog p{color:#fff;text-align:center;font-size:14px;margin:10px}
+dialog button{position:fixed;top:12px;right:14px;width:44px;height:44px;border-radius:22px;border:0;font-size:22px;cursor:pointer}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero .scope{order:2}.hero .facts{order:3}}
+@media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}nav b{width:100%}}
+@media(prefers-reduced-motion:no-preference){.trace{stroke-dasharray:2000;stroke-dashoffset:2000;animation:draw 1.6s ease-out .2s forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Musa Çetiner</b><a href="#buck">Senkron buck</a><a href="#glukosense">GlukoSense</a><a href="#diger">Diğer projeler</a><a href="#deneyim">Deneyim</a><a href="#yetkinlik">Yetkinlikler</a></div></nav>
+
+<header class="band"><div class="wrap hero">
+ <div>
+  <h1>Musa Çetiner</h1>
+  <p class="role">Elektrik-Elektronik Mühendisi · Güç elektroniği, gömülü kontrol, donanım ve PCB</p>
+  <p class="lead">Gazi Üniversitesi Elektrik-Elektronik Mühendisliği 2026 mezunuyum. Hesaplayıp tasarladığım devreleri kendim kuruyor, kontrol yazılımını mikrodenetleyiciye gömüyor ve osiloskopla doğruluyorum. Bu sayfada, yaptığım işleri ölçüm ve görselleriyle topladım.</p>
+  <div class="facts">
+   <div><strong>Kapalı çevrim</strong><span>STM32 üzerinde ayrık PI ile buck kontrolü</span></div>
+   <div><strong>1.lik</strong><span>HAVELSAN SUIT, bitirme projesi</span></div>
+   <div><strong>5 PCB</strong><span>tasarlayıp ürettiğim kart</span></div>
+  </div>
+  <div class="contact"><span>Ankara</span><span><a href="mailto:musacetiner262@gmail.com">musacetiner262@gmail.com</a></span></div>
+ </div>
+ <div class="scope" aria-label="Buck dönüştürücünün osiloskop görüntüsünün çizimi">
+  <div class="screen"><svg id="scr"></svg></div>
+  <p>Senkron buck: bobin akımı (camgöbeği) ve çıkış gerilimi (sarı), 100 kHz anahtarlama. Ölçülen frekans 99,74 kHz.</p>
+ </div>
+</div></header>
+
+<section class="band" id="buck" style="padding-top:0"><div class="wrap">
+ <h2>Kontrolü gerçek donanımda: senkron buck</h2>
+ <p class="sub">Power Electronics 2 ders projesi · Hesap, simülasyon, devre kurulumu ve testleri ben yaptım.</p>
+ <div class="proj">
+  <h3>STM32 kontrollü kapalı çevrim senkron buck converter</h3>
+  <div class="tags"><span class="hot">Ayrık PI + anti-windup</span><span class="hot">STM32F303RE</span><span>PLECS / PLECS Coder</span><span>UCC27201 bootstrap</span><span>IRF540N</span><span>Osiloskop + akım probu</span></div>
+  <div class="cols">
+   <div>
+    <h4>Sistem</h4>
+    <p style="margin:0">15 V girişten 5 V çıkış veren 10 W'lık bir senkron buck. Diyot yerine alt tarafta ikinci bir MOSFET var; diyotun iletim kaybı yerine yalnızca RDS(on) kaybı oluşuyor.</p>
+    <h4>Kontrol döngüsü</h4>
+    <ul>
+     <li>Çıkış, 3,9 kΩ / 1 kΩ bölücüyle (÷4,9) STM32'nin 12 bitlik ADC'sinden okunuyor; çıkışta yaklaşık 4 mV çözünürlük.</li>
+     <li>Hata = referans − ölçülen; ayrık PI (Kp = 0,01, Ki = 40) Tustin yöntemiyle ayrıklaştırıldı.</li>
+     <li>Duty 0,01–0,95 arasında sınırlı; sınıra dayanınca integrali durduran koşullu integral (anti-windup).</li>
+     <li>Model PLECS'te kuruldu, kod PLECS Coder ile üretilip STM32'ye aktarıldı; TIM1 tamamlayıcı PWM çıkışları iki MOSFET'i sürüyor.</li>
+     <li>Kp ve Ki simülasyonda, aşma yapmayan ve referansa oturan yanıta göre ayarlandı; integral baskın, kararlı ama yavaş bir döngü.</li>
+    </ul>
+   </div>
+   <div>
+    <h4>Tasarım değerleri</h4>
+    <table class="spec">
+     <tr><td>Giriş / çıkış</td><td>15 V / 5 V, 10 W</td></tr>
+     <tr><td>Duty</td><td>0,33</td></tr>
+     <tr><td>Anahtarlama</td><td>100 kHz</td></tr>
+     <tr><td>Bobin (min. ≈ 55 µH)</td><td>100 µH, ΔI ≈ 0,33 A</td></tr>
+     <tr><td>Kondansatör (min. ≈ 3 µF)</td><td>10 µF, ΔV ≈ 42 mV</td></tr>
+     <tr><td>Sürücü / anahtarlar</td><td>UCC27201, 2 × IRF540N</td></tr>
+     <tr><td>Koruma</td><td>1.5KE15A TVS</td></tr>
+    </table>
+    <h4>Testler</h4>
+    <ul>
+     <li>Tam yük: 2,2 Ω ile yaklaşık 2,27 A; yarım yük: 4,4 Ω ile yaklaşık 1,16 A. İki durumda da çıkış 5 V'ta regüle.</li>
+     <li>Referans 4 V ve 6 V'a değiştirildiğinde çıkış takip etti.</li>
+     <li>Üst ve alt MOSFET arasındaki ölü zaman simülasyonda ve laboratuvarda ayarlandı.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="gal">
+   <figure><button data-cap="100 kHz anahtarlamada bobin akımı (CH2, 500 mA/div) ve çıkış gerilimi (CH1); okunan frekans 99,74 kHz."><img src="img/buck1.jpg" alt="Osiloskopta üçgen bobin akımı ve düz çıkış gerilimi"></button><figcaption>100 kHz anahtarlamada bobin akımı ve çıkış gerilimi</figcaption></figure>
+   <figure><button data-cap="Akım probuyla ölçülen bobin akımı dalga şekli."><img src="img/buck2.jpg" alt="Akım probuyla ölçülen bobin akımı"></button><figcaption>Akım probuyla ölçülen bobin akımı</figcaption></figure>
+   <figure><button data-cap="Yaklaşık yarım yükte bobin akımı dalga şekli."><img src="img/buck3.jpg" alt="Yarım yükte bobin akımı"></button><figcaption>Yaklaşık yarım yükte bobin akımı</figcaption></figure>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="glukosense" style="padding-top:0"><div class="wrap">
+ <h2>GlukoSense: mikrodalga ile non-invaziv glikoz ölçümü</h2>
+ <p class="sub">Bitirme projesi, 2025–2026 · HAVELSAN SUIT Programı 1.lik ödülü · Bitirme sergisi 3.lüğü (26 proje) · 4 kişilik ekipte donanım sorumlusu</p>
+ <div class="proj">
+  <div class="tags"><span class="hot">ESP32</span><span class="hot">MAX2870 (SPI)</span><span>AD8317 log dedektör</span><span>1–4 GHz tarama</span><span>VNA doğrulaması</span><span>MATLAB</span><span>BLE</span></div>
+  <div class="cols">
+   <div>
+    <h4>Nasıl çalışıyor</h4>
+    <p style="margin:0">Glikoz değişimi dokunun dielektrik geçirgenliğini değiştiriyor; bu da mikrodalga rezonatör sensörün rezonans frekansını kaydırıyor. Cihaz, sensörün frekans yanıtını tarayıp bu rezonans noktasını izliyor.</p>
+    <h4>Benim yaptıklarım</h4>
+    <ul>
+     <li>Sistemin güç girişini ve ESP32 kontrol kartını tasarladım; ilk kartları toner transferiyle kendim ürettim.</li>
+     <li>MAX2870 sentezleyiciyi ESP32 ile SPI üzerinden programlayıp 1–4 GHz aralığında 50 MHz adımlarla taradım (adım başına yaklaşık 200 ms bekleme).</li>
+     <li>AD8317 dedektörünün çıkışını (eğim −22 mV/dB, güç azaldıkça gerilim artıyor) her adımda ADC ile okudum.</li>
+     <li>Frekans–gerilim verisini MATLAB'da işleyip VNA'nın S21 ölçümüyle karşılaştırdım: küçük bir skaler network analizör gibi çalıştı.</li>
+     <li>Uzun ölçümlerde sonuçları oynatan batarya beslemesini regüleli DC beslemeye geçirdim.</li>
+    </ul>
+   </div>
+   <div>
+    <figure><button data-cap="Sistem blok şeması: ESP32, MAX2870 RF sinyal üreteci, mikrodalga rezonatör sensör, AD8317 log dedektör, TFT ekran ve BLE."><img src="img/g_block.jpg" alt="GlukoSense blok şeması"></button><figcaption>Sinyal zinciri: MAX2870 → sensör → AD8317 → ESP32</figcaption></figure>
+    <p style="font-size:15px;color:var(--mute);margin:12px 0 0">Prototip yöntemin uygulanabilirliğini gösteriyor; klinik doğruluk için kalibrasyon ve daha fazla test gerekiyor.</p>
+   </div>
+  </div>
+  <div class="gal">
+   <figure><button data-cap="Prototip cihaz: TFT ekran ve parmak yuvası."><img src="img/g_device.jpg" alt="GlukoSense prototip cihazı"></button><figcaption>Prototip cihaz</figcaption></figure>
+   <figure><button data-cap="VNA'nın S21 ölçümü (mavi) ile AD8317 çıkış gerilimi (turuncu): rezonanstaki iletim çukuru, dedektör geriliminde tepe olarak görünüyor."><img src="img/g_s21.jpg" alt="S21 ve AD8317 karşılaştırma grafiği"></button><figcaption>S21 çukuru ile dedektör tepesinin karşılaştırması</figcaption></figure>
+   <figure><button data-cap="Mikrodalga rezonatör sensör."><img src="img/g_sensor.jpg" alt="Rezonatör sensör"></button><figcaption>Mikrodalga rezonatör sensör</figcaption></figure>
+   <figure><button data-cap="Sensörün VNA ile ölçülmesi."><img src="img/g_vna.jpg" alt="VNA ile ölçüm düzeneği"></button><figcaption>VNA ile doğrulama</figcaption></figure>
+   <figure><button data-cap="ESP32 DevKit taşıyıcı kontrol kartı, PCB yerleşimi."><img src="img/g_board2d.jpg" alt="Kontrol kartı PCB yerleşimi"></button><figcaption>ESP32 kontrol kartı, PCB yerleşimi</figcaption></figure>
+   <figure><button data-cap="TFT ekran ve BLE mobil uygulama arayüzü."><img src="img/g_ui.jpg" alt="TFT ekran ve mobil uygulama"></button><figcaption>TFT ekran ve mobil uygulama</figcaption></figure>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="diger" style="padding-top:0"><div class="wrap">
+ <h2>Diğer projeler</h2>
+ <p class="sub">Kendi tasarlayıp ürettiğim kartlar ve bir staj projesi.</p>
+ <div class="grid2">
+  <div class="proj">
+   <h3>RC araç: araç ve kumanda kartları</h3>
+   <div class="tags"><span>ESP32</span><span>BTS7960 H-köprü</span><span>NRF24</span><span>İki katmanlı PCB</span></div>
+   <ul>
+    <li>ESP32 tabanlı araç kontrol kartını ve iki katmanlı kumanda kartını tasarlayıp ürettim; araç sorunsuz çalışıyor.</li>
+    <li>Motoru BTS7960 H-köprü modülüyle PWM ve iki yön girişiyle sürdüm.</li>
+    <li>Kumanda ile araç arasında NRF modülüyle kablosuz haberleşme; gaz, servo, potansiyometre, toggle ve dokunmatik girişler.</li>
+    <li>3 seri lityum hücre (≈ 11,1–12,6 V) motoru doğrudan besliyor; ESP32'yi, İHA kartı için tasarladığım XL4016 tabanlı kartın 5 V'luk versiyonu besliyor.</li>
+   </ul>
+   <div class="gal">
+    <figure><button data-cap="RC araç ve kumanda."><img src="img/rc_photo_set.jpg" alt="RC araç ve kumanda"></button><figcaption>Araç ve kumanda</figcaption></figure>
+    <figure><button data-cap="Aracın içi: batarya, motor sürücü, kontrol kartı ve XL4016 tabanlı 5 V besleme kartı."><img src="img/rc_photo_top.jpg" alt="Aracın içi yukarıdan"></button><figcaption>Aracın içi</figcaption></figure>
+    <figure><button data-cap="Aracın önden görünümü."><img src="img/rc_photo_front.jpg" alt="Aracın önden görünümü"></button><figcaption>Önden görünüm</figcaption></figure>
+    <figure><button data-cap="Araç kontrol kartı, 3B görünüm."><img src="img/rc_car3d.jpg" alt="Araç kartı 3B"></button><figcaption>Araç kartı (3B)</figcaption></figure>
+    <figure><button data-cap="Kumanda kartı, 3B görünüm."><img src="img/rc_rem3d.jpg" alt="Kumanda kartı 3B"></button><figcaption>Kumanda kartı (3B)</figcaption></figure>
+   </div>
+  </div>
+  <div class="proj">
+   <h3>Akıllı USB güç ölçüm ve şarj kontrol cihazı</h3>
+   <div class="tags"><span>ESP32</span><span>INA219 (I2C)</span><span>Low-side MOSFET</span><span>TVS · NTC</span><span>BLE</span></div>
+   <ul>
+    <li>USB hattının gerilim, akım ve gücünü INA219 (0,1 Ω şant) ile ölçüp OLED ekranda gösteren ve BLE ile uygulamaya gönderen kartı tasarlayıp ürettim.</li>
+    <li>Şarjı GND hattındaki N-kanal MOSFET ile açıp kapatıyor (low-side anahtarlama).</li>
+    <li>Korumalar: TVS ile ESD ve gerilim sıçraması; NTC ile 60 °C'de kesme; 3 A'de kes, bekle, yeniden dene, üç denemeden sonra kilitle.</li>
+    <li>Ölçümlere yazılımda üstel hareketli ortalama filtresi; zamanlayıcı ve ECO modu.</li>
+   </ul>
+   <div class="gal">
+    <figure><button data-cap="Cihazın yuvarlak PCB'si, 3B görünüm."><img src="img/usb_board.jpg" alt="Yuvarlak PCB 3B"></button><figcaption>Yuvarlak PCB</figcaption></figure>
+    <figure><button data-cap="Sistem blok şeması: INA219, NTC, N-kanal MOSFET, ESP32, OLED, BLE ve mobil uygulama."><img src="img/usb_block.jpg" alt="Blok şeması"></button><figcaption>Blok şeması</figcaption></figure>
+   </div>
+  </div>
+  <div class="proj">
+   <h3>İHA güç dağıtım kartı</h3>
+   <div class="tags"><span>Teknofest 2025</span><span>XL4016 buck</span><span>4S LiPo</span><span>KiCad · Altium</span></div>
+   <ul>
+    <li>4S LiPo girişinden 12 V ve 5 V çıkış veren, XL4016 buck regülatör tabanlı kartın şematik ve PCB tasarımını yaptım; datasheet'teki tipik uygulama devresini temel aldım.</li>
+    <li>Çıkışı geri besleme dirençleriyle ayarladım: Vout = 1,25 × (1 + R2/R1).</li>
+    <li>12 V ve 5 V'luk iki versiyonu toner transferiyle üretip farklı yükler altında test ettim; 5 V'luk kart daha sonra RC araçta besleme olarak kullanıldı.</li>
+   </ul>
+   <div class="gal">
+    <figure><button data-cap="Toner transferi ve kimyasal aşındırmayla üretilen kartlar."><img src="img/iha_etched.jpg" alt="Aşındırılmış iki PCB"></button><figcaption>Toner transferiyle üretilen kartlar</figcaption></figure>
+    <figure><button data-cap="Kartın 5 V'luk versiyonu. Bu fotoğrafın arka planı yapay zekâ ile düzenlenmiştir; kartın kendisi değiştirilmedi."><img src="img/iha_5v_edit.jpg" alt="XL4016 tabanlı 5 V kartı, düzenlenmiş fotoğraf"></button><figcaption>5 V'luk versiyon (arka plan yapay zekâ ile düzenlendi)</figcaption></figure>
+    <figure><button data-cap="Kartın 5 V'luk versiyonu; sonradan RC araçta besleme kartı olarak kullanıldı."><img src="img/iha_5v_photo.jpg" alt="XL4016 tabanlı 5 V kartı"></button><figcaption>5 V'luk versiyon, RC araçta kullanımda</figcaption></figure>
+   </div>
+  </div>
+  <div class="proj">
+   <h3>Akıllı takım çantası (THY Teknik stajı)</h3>
+   <div class="tags"><span>Arduino</span><span>Dijital anahtar algılama</span><span>Uyku modları</span><span>Lazer CNC</span></div>
+   <ul>
+    <li>Uçak bakımında alet takibi için bir prototip. Planladığım kapasitif algılama için malzemenin gelmesi 20 günlük stajın yarısını alacağından, elimdeki malzemeyle anahtar mantığında çalışan bir yapıya geçtim.</li>
+    <li>Her aletin iki ucuna kontak koydum; alet yerindeyken pin GND'ye bağlanıp LOW okuyor, alınınca dahili pull-up ile HIGH.</li>
+    <li>Uyku modlarıyla güç tüketimini azalttım; alet yuvalarını Inkscape'te çizip lazer CNC ile köpükten kestirdim.</li>
+   </ul>
+   <div class="gal">
+    <figure><button data-cap="Prototip takım çantası."><img src="img/thy_bag.jpg" alt="Takım çantası prototipi"></button><figcaption>Prototip çanta</figcaption></figure>
+    <figure><button data-cap="Devre şeması: Arduino ve alet kontakları."><img src="img/thy_circ.jpg" alt="Arduino devre şeması"></button><figcaption>Devre şeması</figcaption></figure>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="deneyim" style="padding-top:0"><div class="wrap">
+ <h2>Deneyim</h2>
+ <div class="exp">
+  <div><small>Haziran – Temmuz 2025 · İstanbul</small><strong>Türk Hava Yolları Teknik</strong><br>Stajyer, Takımhane Müdürlüğü. Akıllı takım çantası prototipi; EASA denetimleri ve bakım süreçlerini gözlemleme.</div>
+  <div><small>Temmuz – Ağustos 2024 · Ankara</small><strong>TCDD Teknik</strong><br>Stajyer, Sinyalizasyon ve Ar-Ge. ETCS ve ATS saha denetimleri; ray kusur tespitinde yapay zekâ üzerine araştırma raporu.</div>
+  <div><small>Haziran – Eylül 2022 · Konya</small><strong>Reterm İndüksiyon ve Isıtma Sistemleri</strong><br>Bakım teknisyeni. İndüksiyon ısıtma cihazlarının sökümü, arıza tespiti ve onarımı; montaj, devreye alma ve saha kurulumu.</div>
+ </div>
+</div></section>
+
+<section class="band" id="yetkinlik" style="padding-top:0"><div class="wrap">
+ <h2>Yetkinlikler</h2>
+ <div class="exp">
+  <div><strong>Kontrol ve simülasyon</strong><br>Ayrık PI, anti-windup, Tustin ayrıklaştırma; MATLAB/Simulink, PLECS, LTspice. Kontrol Sistemleri dersi: AA.</div>
+  <div><strong>Gömülü sistemler</strong><br>C/C++, STM32, ESP32, Arduino; SPI, I2C, UART, BLE; Pixhawk ve RC kumanda sistemlerine temel aşinalık.</div>
+  <div><strong>Donanım ve ölçüm</strong><br>Altium Designer, KiCad, EasyEDA; prototip PCB üretimi, SMD lehim; osiloskop, akım probu, multimetre, VNA.</div>
+ </div>
+</div></section>
+
+<footer class="band"><div class="wrap">Musa Çetiner · Ankara · musacetiner262@gmail.com · İngilizce B2 (YÖKDİL 87,5)</div></footer>
+
+<dialog id="dlg"><button id="cls" aria-label="Kapat">×</button><img id="dimg" alt=""><p id="dcap"></p></dialog>
+
+<script>
+{
+ const s=document.getElementById('scr');
+ const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight; if(!W||!H) return;
+  const gx=10,gy=8; let g='';
+  for(let i=1;i<gx;i++){const x=W*i/gx;g+=`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="#ffffff" stroke-opacity="${i==gx/2?.28:.12}"/>`}
+  for(let j=1;j<gy;j++){const y=H*j/gy;g+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#ffffff" stroke-opacity="${j==gy/2?.28:.12}"/>`}
+  const per=W/3.2, D=0.333, base=H*0.70, amp=H*0.13; let p='', x=-per*0.2;
+  p+=`M ${x} ${base}`;
+  while(x<W+per){const up=x+per*D; p+=` L ${up} ${base-amp} L ${x+per} ${base}`; x+=per}
+  const vy=H*0.30;
+  let spikes=''; for(let k=0;k<5;k++){const sx=-per*0.2+per*D+k*per; spikes+=`<line x1="${sx}" y1="${vy-H*0.03}" x2="${sx}" y2="${vy+H*0.03}" stroke="var(--ye)" stroke-width="1.5"/>`}
+  const fs=Math.max(11,Math.min(14,W/38));
+  s.innerHTML=g+`<path d="M0 ${vy} H ${W}" stroke="var(--ye)" stroke-width="2.5" fill="none"/>`+spikes+
+   `<path class="trace" d="${p}" stroke="var(--cy)" stroke-width="2.5" fill="none" stroke-linejoin="round"/>`+
+   `<text x="10" y="${vy-10}" fill="var(--ye)" font-size="${fs}">CH1 Vo</text>`+
+   `<text x="10" y="${base+amp*0.15+fs+12}" fill="var(--cy)" font-size="${fs}">CH2 iL  500 mA/div</text>`+
+   `<text x="${W-10}" y="${fs+8}" fill="#fff" font-size="${fs}" text-anchor="end">99,74 kHz</text>`+
+   `<text x="${W-10}" y="${H-10}" fill="#fff" fill-opacity=".7" font-size="${fs}" text-anchor="end">2,50 µs/div</text>`;
+ };
+ const ro=new ResizeObserver(draw); ro.observe(s);
+ const dlg=document.getElementById('dlg'),dimg=document.getElementById('dimg'),dcap=document.getElementById('dcap');
+ document.querySelectorAll('figure button').forEach(b=>b.addEventListener('click',()=>{const im=b.querySelector('img');dimg.src=im.src;dimg.alt=im.alt;dcap.textContent=b.dataset.cap||'';try{dlg.showModal()}catch(e){}}));
+ document.getElementById('cls').addEventListener('click',()=>dlg.close());
+ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+}
+</script>
+</body>
+</html>
